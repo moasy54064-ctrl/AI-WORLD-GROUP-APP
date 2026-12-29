@@ -1,7 +1,8 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-const SECRET = process.env.JWT_SECRET || 'change-this-secret';
+const SECRET = process.env.JWT_SECRET;
+if (!SECRET) { console.error("FATAL: JWT_SECRET is missing"); process.exit(1); }
 
 function hashPassword(plain) {
   return bcrypt.hashSync(plain, 10);
